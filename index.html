@@ -12,6 +12,7 @@
            
         }
         body{
+            background: linear-gradient(150deg, rgb(17, 120, 236), rgb(150, 9, 245),rgb(51, 9, 243));
             
             text-align: center;
             font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -24,8 +25,8 @@
             
         }
         .background_body img{
-            width:100%;
-            height:950px;
+            width:1px;
+            height:1px;
         
             
             
@@ -36,7 +37,7 @@
             background: rgba( 0 ,0,0, 0.4);
           
             
-            margin-top: -950px;
+            
             position: relative;
         }
         .card_head{
@@ -174,7 +175,9 @@
         .color_body.hidecolor_body{
             visibility: hidden;
             opacity: 0;
-            margin-top: -40px;
+            
+            margin-top: 20px;
+            
         }
         .thong_tin{
             width:200px;
@@ -734,7 +737,7 @@
 <body>
     <div class = "background_body">
         
-        <img src = "https://cdnv2.tgdd.vn/mwg-static/common/News/1586975/hinh-nen-may-tinh-anime-4k%20%2894%29.jpg">
+        
         <div class = "screen"></div>
     </div>
     <div class = "card_head">
@@ -746,13 +749,13 @@
                 </button>
                 <p>Đổi nền</p>
                 <div class = "color_body hidecolor_body">
-                    <button class = "light">
-                        <img src = "https://cdnv2.tgdd.vn/mwg-static/common/News/1586975/hinh-nen-may-tinh-ngau-cool%20%2844%29.jpg">
+                    <button class = "light" onclick="Maunen('linear-gradient(140deg, #DC143C,#A52A2A, #FF1493)', 'white')">
+                        <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYuWNneG7KGKWO05dN6TO7-6k1x4H8afgjb8NAbsruxA&s=10">
                     </button>
-                    <button class = "dark">
-                        <img src = "https://mythuatbui.edu.vn/uploads/wordpress/2026/06/hinh-anh-anime-4k-19-rotated.jpg">
+                    <button class = "dark" onclick="Maunen('linear-gradient(150deg, #228B22,#FF4500, #00FF7F)', 'white')">
+                        <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwVyVNhVzQQ7RulQT28Eiv_iHyWbmZ_aQHw16UJnSNgw&s=10">
                     </button>
-                    <button class = "galaxy">
+                    <button class = "galaxy" onclick = "Maunen('')">
                         <p>Đặt lại</p>
                     </button>
                 </div>
@@ -896,7 +899,7 @@
             </div>
         </div> 
     <script>
-        var btn_open_color = document.querySelector('.color_btn')
+        var btn_open_color = document.querySelector('.color_btn')   
         var addself = document.querySelector('.add_yourself ')
         var btn_open_add_self = document.querySelector('.btn_add_seft')
         var color = document.querySelector('.color_body')
@@ -914,25 +917,12 @@
         var img1_mai_timhieuchitet = document.querySelector('.timhieuchitiet_card_1')
         var open_img_mai = document.querySelector('.btn_timhieu_chitiet')
         var close_img_mai = document.querySelector('.close_timhieu_chitiet')
-        var defaultBg = bgImg.src;
         
-        function changeimg(newimg){
-            bgImg.src = newimg
+        
+        function Maunen(nenMau, nenChu){
+            document.body.style.background = nenMau;
+            document.getElementById("title").style.color = nenChu
         }
-        function openimg1(){
-            var imgsrc = btn1.querySelector('img').src
-            changeimg(imgsrc)
-        }
-        btn1.addEventListener('click', openimg1)
-        function openimg2(){
-            var imgsrc = btn2.querySelector('img').src
-            changeimg(imgsrc)
-        }
-        btn2.addEventListener('click', openimg2)
-        function resetimg(){
-            changeimg(defaultBg)
-        }
-        btn3.addEventListener('click', resetimg)
         function open1(){
             color.classList.toggle('hidecolor_body')
         }
